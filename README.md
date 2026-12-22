@@ -11,6 +11,18 @@
 
 ---
 
+## 🎬 实车自平衡测试演示
+
+### 1. 户外低速直线行驶自平衡测试
+
+https://github.com/user-attachments/assets/43234c2f-a6f7-4be5-8a85-0185f6394ea3
+
+### 2. 原地定车抗扰自平衡近景测试
+
+https://github.com/user-attachments/assets/66fd769b-6c14-4281-949d-be20e97fe75e
+
+---
+
 ## 系统闭环架构与 ROS 2 节点拓扑
 
 ```mermaid
