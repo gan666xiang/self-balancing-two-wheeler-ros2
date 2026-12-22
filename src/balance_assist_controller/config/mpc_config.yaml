@@ -1,0 +1,69 @@
+# 历史联合仿真参考配置：不由 balance_controller_node 加载。
+# 其中三转矩输入模型不适用于当前实车（EPS 已固定为转角控制）。
+mpc_controller:
+  ros__parameters:
+    # 车辆物理参数
+    vehicle_params:
+      mass: 50.0                    # 整车质量 (kg)
+      I_zz: 50.0                   # 车辆绕z轴转动惯量 (kg·m²)
+      I_xx: 30.0                   # 车辆绕x轴转动惯量 (kg·m²)
+      I_delta: 0.5                 # 转向系统转动惯量 (kg·m²)
+      h: 0.1                       # 质心高度 (m)
+      l_f: 1.0                     # 前轴到质心距离 (m)
+      l_r: 1.0                     # 后轴到质心距离 (m)
+      gravity: 9.81                # 重力加速度 (m/s²)
+      wheel_radius: 0.3            # 车轮半径 (m)
+      
+    # 轮胎特性参数
+    tire_params:
+      C_alpha_f: -1000.0           # 前轮侧偏刚度系数
+      C_alpha_r: -1000.0           # 后轮侧偏刚度系数
+      C_gamma_f: -0.0              # 前轮倾角刚度系数
+      C_gamma_r: -0.0              # 后轮倾角刚度系数
+      
+    # 转向系统参数
+    steering_params:
+      C_damp: 0.1                  # 转向系统阻尼系数
+      epsilon: 0.5236              # 前叉倾角 (30度转弧度)
+      t_trail: 0.15                # 拖曳距 (m)
+      
+    # MPC控制器参数
+    mpc_params:
+      prediction_horizon: 20       # 预测时域
+      control_horizon: 10          # 控制时域
+      sample_time: 0.01           # 采样时间 (s)
+      
+      # 状态权重矩阵 Q (4x4) - [theta, p, delta, p_delta]
+      Q_weights: [1000.0, 100.0, 10.0, 1.0]
+      
+      # 控制输入权重矩阵 R (3x3) - [tau_front, tau_rear, tau_steer]
+      R_weights: [0.1, 0.1, 1.0]
+      
+      # 终端权重矩阵 P (4x4)
+      P_weights: [2000.0, 200.0, 20.0, 2.0]
+      
+      # 约束条件
+      constraints:
+        max_torque_front: 60.0     # 前轮最大转矩 (Nm)
+        max_torque_rear: 60.0      # 后轮最大转矩 (Nm)
+        max_torque_steer: 10.0     # 转向最大转矩 (Nm)
+        max_tilt_angle: 0.5        # 最大侧倾角 (rad)
+        max_tilt_rate: 2.0         # 最大侧倾角速度 (rad/s)
+        max_steer_angle: 0.6109    # 最大转向角 (35度)
+        max_steer_rate: 1.0        # 最大转向角速度 (rad/s)
+        
+    # 目标状态
+    target_state:
+      theta_ref: 0.0               # 目标侧倾角 (rad)
+      p_ref: 0.0                   # 目标侧倾角速度 (rad/s)
+      delta_ref: 0.0               # 目标转向角 (rad)
+      p_delta_ref: 0.0             # 目标转向角速度 (rad/s)
+      
+    # 控制器选择
+    controller_mode: "mpc"         # "pid", "lqt", "mpc"
+    
+    # 调试选项
+    debug:
+      enable_logging: true
+      log_frequency: 10.0          # Hz
+      save_data: false

@@ -1,0 +1,268 @@
+ # 通用参数
+ALPHA_D: 0.8
+MAX_STEER: 0.6981317  # 40度转弧度
+WHEEL_RADIUS: 0.2335
+# IMU模式后轮轮速里程计。当前CAN节点已将后轮RPM按减速比换算，故默认不再重复换算。
+DRIVE_GEAR_RATIO: 1.0
+DRIVE_RPM_SIGN: 1.0
+MOTOR_RPM_DEADBAND: 0.2             # 保留低速蠕动轮速，约0.005 m/s
+MOTOR_SPEED_FILTER_TAU: 0.05
+RELATIVE_POSITION_LIMIT: 2.0
+VELOCITY_ESTIMATE_LIMIT: 1.0
+MOTOR_DATA_TIMEOUT: 0.1
+STATIONARY_RPM_THRESHOLD: 0.5       # 仅将极低速轮速作为静止判据
+STATIONARY_GYRO_THRESHOLD: 0.03
+STATIONARY_ACCEL_THRESHOLD: 0.15
+STATIONARY_CONFIRM_TIME: 0.2
+POSITION_DEADBAND: 0.01
+SPEED_DEADBAND: 0.005
+PI_INTEGRAL_LEAK: 0.995
+MAX_TORQUE: 40.0
+CAN3_SENSOR_MODE: "imu"              # "imu" 使用超核IMU，"ins" 使用组合惯导；两者都接can3
+DRIVE_MOTOR_CONTROL_MODE: "rear_only"     # "front_only", "rear_only", "both"
+REAR_MOTOR_ENABLED: true
+REAR_MOTOR_TORQUE_SCALE: 1.0
+REAR_MOTOR_STATIC_FRICTION_TORQUE: 0.0  # 后轮轮端静摩擦补偿转矩(Nm)，正转矩加、负转矩减
+EXPERIMENT_SAFETY_ENABLED: true
+SAFETY_MAX_ROLL_DEG: 10.0    #最大安全侧倾角度
+SAFETY_MAX_SPEED_MPS: 2.0   #最大安全速度
+
+# 目标值
+TARGET_THETA: 0.0174 # 目标侧倾角 (rad)0.0226(left--)shizhuanl0.005,baiyoul-0.04,yuandi-0.0174
+target_theta_now_data : -0.0174   #adrc baiyoulu -0.0174 shinei -0.0160 原地角度 lqr-0.0073 改后adrc -0.0193 ---> -0.0206 lqr:-0.0259 -0.0124   new:-0.0415
+# 仅用于TILT_S_ADRC_CREEP；MODE_CHANGE原地阶段保持FIXED。
+CREEP_THETA_REFERENCE_MODE: "FIXED"  # "FIXED" 或 "ADAPTIVE_PI"
+CREEP_THETA_FIXED: -0.0325            # 固定目标角 (rad)     yuandi gaizhege   shinei-0.0275  waimian-0.0315
+CREEP_POSITION_REFERENCE: 0.0          # 当前相对位置目标 (m)                                                                                                                                                                                                                                                                                                                 
+CREEP_THETA_RATE_MAX: 0.15             # 目标角变化率上限 (rad/s)
+CREEP_TD_WN: 8.0                       # 三阶TD带宽
+CREEP_K_X: 0.5                         # 位置误差到速度参考增益
+CREEP_U_REF_MAX: 0.3                   # 速度参考限幅 (m/s)
+CREEP_KP_THETA: 0.05                   # 速度误差到目标角比例增益，需实车调参
+CREEP_KI_THETA: 0.01                   # 速度误差到目标角积分增益，需实车调参
+CREEP_THETA_OFFSET_MAX: 1.0           # 自适应目标角修正限幅 (rad)
+CREEP_PI_INTEGRAL_MAX: 1.0              # PI积分状态限幅
+
+TARGET_PHI: 0.0    # 目标航向角 (rad)
+PHI_REFERENCE_MODE: "initial_phi"    # "initial_phi" 或 "target_phi"
+TARGET_SPEED: 2.0  # 目标速度
+
+# 意图识别测试输出
+INTENT_CONTROL_ENABLED: false  # false时只观测和发布，不接入控制器
+TARGET_HEADING_TIMEOUT_SEC: 0.2  # 意图目标航向超过该时间未更新时回退到原航向参考
+INTENT_UNFILTERED_VALUE_TOPIC: "/angleroll_intent_unfiltered"
+INTENT_INTEGRAL_TOPIC: "/angleroll_intent_integral"
+INTENT_FILTER_ENABLED: true
+INTENT_ROLL_FILTER_TAU_SEC: 0.18
+INTENT_RATE_FILTER_TAU_SEC: 0.12
+INTENT_DELTA_DOT_FILTER_TAU_SEC: 0.08
+INTENT_CLASSIFIER_THRESHOLD: 0.40
+INTENT_ONSET_THRESHOLD_DEG: 0.30
+INTENT_MIN_DURATION_SEC: 0.20
+INTENT_HOLD_TIME_REF_SEC: 1.2
+INTENT_SUSTAINED_INTEGRAL_REF_DEG_S: 0.8
+INTENT_SIGN_DEADBAND_DEG: 0.2
+INTENT_DURATION_WEIGHT: 0.70
+INTENT_SAME_SIDE_WEIGHT: 0.25
+INTENT_INTEGRAL_WEIGHT: 0.25
+INTENT_STABILITY_WEIGHT: 0.10
+INTENT_RATE_WEIGHT: 0.05
+INTENT_ROLL_WEIGHT: 0.05
+INTENT_SHAKE_PENALTY_WEIGHT: 0.30
+INTENT_SHOCK_PENALTY_WEIGHT: 0.10
+
+# 动态速度调整参数
+INITIAL_TARGET_SPEED: 2.0    # 初始目标速度 (m/s)
+FINAL_TARGET_SPEED: 1.5          # 最终目标速度 (m/s)
+SPEED_CHANGE_START_TIME: 99999999.0    # 速度变化开始时间 (
+SPEED_CHANGE_DURATION: 5.0       # 速度变化持续时间 (秒)
+
+# PID参数
+SPEED_KP: 280.0 #原为500，速度超调严重
+SPEED_KI: 5.0
+SPEED_KD: 2.0
+
+# 物理参数
+MASS: 151.0
+GRAVITY: 9.81
+
+# 实车数据
+MODEL_I_XX: 18.50  # 使用整车的转动惯量 单位 kg/m 5.95352 5.85
+#MODEL_I_XX: 18.50  # 使用整车的转动惯量 单位 kg/m2
+MODEL_I_ZZ: 20.0
+MODEL_H: 0.3467      # 重心高度 单位 m
+#MODEL_H: 0.0365      # 重心高度 单位 m
+MODEL_L_F: 0.6985    # 质心到前轮的距离 单位 m
+MODEL_L_R: 0.66403
+MODEL_C_ALPHA_F: -3151.0  # 前轮侧偏刚度 单位 N/rad
+#MODEL_C_ALPHA_F: -669.2  # 前轮侧偏刚度 单位 N/rad
+
+# LQR for Theta Integral Control (以数组形式存储4x4矩阵，按行展开)
+LQR_Q_THETA_INTEGRAL: [500000.0, 0.0, 0.0, 0.0, 0.0, 4000.0, 0.0, 0.0, 0.0, 0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.001]  # Q矩阵，对应[θ, p, u, z] (z=∫θdt)
+LQR_R_THETA_INTEGRAL: [0.3, 0.0, 0.0, 10000.0]  # R矩阵，对应[F_xf, δ] (直接控制)
+
+# LQR for Theta-Phi Light Control (以数组形式存储4x4矩阵，按行展开)
+# 状态: [θ, p, φ, r]，输入: [δ]
+LQR_Q_THETA_PHI_LIGHT: [500000.0, 0.0, 0.0, 0.0,
+                        0.0, 4000.0, 0.0, 0.0,
+                        0.0, 0.0, 200000.0, 0.0,
+                        0.0, 0.0, 0.0, 2500.0]
+LQR_R_THETA_PHI_LIGHT: [1000.0]
+
+# MPC Parameters for Theta Integral Control
+MPC_PREDICTION_HORIZON: 15       # 预测时域 N
+MPC_CONTROL_HORIZON: 4           # 控制时域 M
+# MPC_Q_THETA_INTEGRAL:
+MPC_Q_THETA_INTEGRAL: [0.001, 0.0, 0.0, 0.0, 0.0, 500000.0, 0.0, 0.0, 0.0, 0.0, 6000.0, 0.0, 0.0, 0.0, 0.0, 10.0]  # 状态权重矩阵
+MPC_R_THETA_INTEGRAL: [0.1, 0.0, 0.0, 7000.0]  # 控制权重矩阵
+MPC_RD_THETA_INTEGRAL: [10.0, 0.0, 0.0, 0.2]  # 控制增量权重矩阵
+
+DELTA_LPF_ALPHA: 0.5  # delta滤波系数，0.05 ~ 0.15 推荐
+
+# 转向电机指令纯延迟测试
+STEERING_COMMAND_DELAY_ENABLED: false  # true 启用，false 关闭
+STEERING_COMMAND_DELAY_SEC: 0.0        # 延迟时间 (秒)，例如 0.05 表示 50ms
+
+# 转向电机指令一阶惯性测试
+STEERING_COMMAND_FIRST_ORDER_ENABLED: false    # true 启用，false 关闭
+STEERING_COMMAND_FIRST_ORDER_TAU_SEC: 0.0      # 时间常数 tau (秒)，例如 0.1 表示 100ms
+
+# 约束参数
+MPC_MAX_F_XF: 214.0           # 最大前轮驱动力 (N)
+MPC_MIN_F_XF: -214.0          # 最小前轮驱动力 (N)
+MPC_MAX_DELTA_F_XF: 50.0      # 最大前轮驱动力变化率 (N/step)
+MPC_MAX_DELTA_STEER: 0.2      # 最大转向角变化率 (rad/step)
+
+# LQR for Single Input F-LQR Creep Control
+SINGLE_INPUT_F_LQR_Q: [2800000.0, 0.0, 0.0, 0.0, 0.0, 2400000, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  # Q矩阵，对应[θ, p, u, z]
+#target_theta_now_data: 0.0  # -2.85 v4 and -1.75 v5;[2800000.0, 0.0, 0.0, 0.0, 0.0, 2300000, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+# R矩阵参数
+SINGLE_INPUT_F_LQR_R: 3300.0        # R矩阵，对应[F_xf] (单输入) 3300
+
+# 其他参数
+SINGLE_INPUT_F_LQR_DELTA_BIAS: 0.6629  # 基线转向角偏置 (rad)0.6629
+SINGLE_INPUT_F_LQR_SLOW_STEER_KS: 0.0   # 慢舵角环增益 ks
+SINGLE_INPUT_F_LQR_SLOW_STEER_KSP: 0.0  # 慢舵角环微分增益 ksp
+SINGLE_INPUT_F_LQR_TARGET_SPEED: 0.0    # 目标速度 (m/s)
+SINGLE_INPUT_F_LQR_DRAG_COEFF: 5.0       # 阻力系数 cd
+SINGLE_INPUT_F_LQR_REVERSE_FORCE_SCALE: 1.52  # F_xf_cmd < 0 时后向驱动力放大系数 1.52
+
+# 后驱蠕动 LQR 离心效应补偿：通过 theta_ref 前馈，不直接叠加到 F_xf
+CENTRIFUGAL_COMPENSATION_ENABLED: true
+CENTRIFUGAL_COMPENSATION_GAIN: 0.5             # 侧倾角前馈增益
+CENTRIFUGAL_COMPENSATION_MIN_SPEED_MPS: 0.15  # 低于该速度关闭补偿
+CENTRIFUGAL_COMPENSATION_MAX_ROLL_DEG: 5.0    # 前馈侧倾角限幅
+CENTRIFUGAL_COMPENSATION_FILTER_TAU_SEC: 0.15 # 横摆角速度前馈低通时间常数
+CENTRIFUGAL_COMPENSATION_SIGN: 1.0            # 符号方向，实车验证反向时改为 -1.0
+
+# MPC Parameters for single input Control
+MPC_PREDICTION_HORIZON_input: 30       # 预测时域 N
+MPC_CONTROL_HORIZON_input: 5           # 控制时域 M
+MPC_Q_SINGLE_INPUT: [980000.0, 0.0, 0.0, 0.0, 0.0, 2200000.0, 0.0, 0.0, 0.0, 0.0, 1600000.0, 0.0, 0.0, 0.0, 0.0, 0.1]  # 状态权重矩阵[900000.0, 0.0, 0.0, 0.0, 0.0, 1800000.0, 0.0, 0.0, 0.0, 0.0, 1600000.0, 0.0, 0.0, 0.0, 0.0, 0.1]
+
+TILT_S_ADRC_B0 : -33.0 #估计增益  外环调B0，目标：无震荡、无超调 -1.13     people22.0
+TILT_S_ADRC_WC : 10.0 #控制带宽
+TILT_S_ADRC_WO : 25.0  #观测器带宽
+SINGLE_INPUT_F_MPC_R: 80.0        # R矩阵，对应[F_xf] (单输入)
+
+# 控制增量权重矩阵
+SINGLE_INPUT_F_MPC_Rd: 0.1
+
+# 积分死区参数
+THETA_INTEGRAL_DEADZONE: 10.0  # theta积分死区，单位：度（在±3度内不累积积分）
+
+# ========== MPC-ESO Parameters ==========
+# 注意：ESO始终运行并观测扰动，enabled参数仅控制是否将扰动补偿应用到MPC
+# 基础参数
+MPC_ESO_ENABLED: true                    # false: ESO观测但不补偿 | true: ESO观测且补偿
+MPC_ESO_WO: 2.0                          # 观测器带宽（rad/s）- 降低以减少噪声敏感度
+MPC_ESO_ADAPTIVE_GAIN: false             # 是否启用自适应增益
+MPC_ESO_ADAPTIVE_ERROR_THRESHOLD_P: 10.0  # p的误差阈值（度/秒）
+MPC_ESO_ADAPTIVE_ERROR_THRESHOLD_U: 0.1   # u的误差阈值（m/s）
+MPC_ESO_DISTURBANCE_LIMIT_P: 10.0        # p方向扰动限制（rad/s²）- 合理的物理范围
+MPC_ESO_DISTURBANCE_LIMIT_U: 1.0         # u方向扰动限制（m/s²）
+MPC_ESO_COMPENSATION_START_TIME: 2.0    # 补偿开始时间（仅在enabled=true时生效）
+MPC_ESO_COMPENSATION_TRANSITION_TIME: 0.0  # 补偿渐进启用时长（仅在enabled=true时生效）
+
+# 扰动补偿方法选择: "FEEDFORWARD", "PARAMETRIC_PREDICTION", "NONE"
+MPC_ESO_METHOD: "NONE"
+
+# 参数化扰动预测参数
+MPC_ESO_PARAM_WINDOW_SIZE: 10              # 滑动窗口大小
+MPC_ESO_PARAM_IDENTIFICATION_INTERVAL: 1   # 参数辨识间隔（每N步辨识一次）
+MPC_ESO_PARAM_REGULARIZATION: 0.000001     # 正则化系数 (1.0e-6)
+MPC_ESO_PARAM_OMEGA: 3.0                   # 衰减率ω（0表示使用ESO带宽）
+MPC_ESO_USE_PREDICTION_IN_MPC: true        # 是否将预测用于MPC控制
+
+# 终端代价参数
+MPC_ESO_USE_TERMINAL_COST: true            # 是否使用终端代价
+MPC_ESO_TERMINAL_COST_METHOD: "SCALED_Q"   # "DARE", "SCALED_Q", "ADAPTIVE"
+MPC_ESO_TERMINAL_COST_SCALE: 20.0          # 当method="SCALED_Q"时使用的缩放因子
+MPC_ESO_TERMINAL_COST_ADAPTIVE_MIN: 5.0    # 自适应方法的最小倍数
+MPC_ESO_TERMINAL_COST_ADAPTIVE_MAX: 20.0   # 自适应方法的最大倍数
+
+# MPC-ESO专用权重矩阵（与普通MPC独立）
+MPC_ESO_PREDICTION_HORIZON: 10             # MPC-ESO预测时域 N
+MPC_ESO_CONTROL_HORIZON: 10              # MPC-ESO控制时域 M
+# Q矩阵 (状态权重 4x4) - 对应 [z, theta, p, u]
+#MPC_ESO_Q_THETA_INTEGRAL: [0.0001, 0.0, 0.0, 0.0, 0.0, 540000.0, 0.0, 0.0, 0.0, 0.0, 4000.0, 0.0, 0.0, 0.0, 0.0, 20.0]
+MPC_ESO_Q_THETA_INTEGRAL: [0.0001, 0.0, 0.0, 0.0, 0.0, 640000.0, 0.0, 0.0, 0.0, 0.0, 4000.0, 0.0, 0.0, 0.0, 0.0, 20.0]
+# R矩阵 (控制权重 2x2) - 对应 [delta, F_xf]
+MPC_ESO_R_THETA_INTEGRAL: [4000.0, 0.0, 0.0, 1.0]
+#MPC_ESO_R_THETA_INTEGRAL: [50.0, 0.0, 0.0, 1.0]
+# Rd矩阵 (控制变化率权重 2x2) - 对应 [delta, F_xf]
+MPC_ESO_RD_THETA_INTEGRAL: [1.0, 0.0, 0.0, 0.1]
+#MPC_ESO_RD_THETA_INTEGRAL: [1.0, 0.0, 0.0, 0.1]
+
+# Select TILT_FULL_CTRL_MODE: "ROLL_MPC" to use the shared EPS controller.
+ROLL_MPC:
+  HEADING_CONTROL_ENABLED: false  # Use existing heading PI to adjust the roll reference
+  ALGORITHM: "ESO_TCN_MPC"  # MPC, ESO_MPC, ESO_TCN_MPC
+  Q_THETA: 640000.0
+  Q_P: 4000.0
+  R: 12000.0
+  ESO_BANDWIDTH: 5.0  # rad/s; 10 ms grid, 15-step trained horizon
+  TCN_CORRECTION_LIMIT: 5.0  # rad/s^2, learned addition only
+  TCN_CORRECTION_RATE: 25.0  # rad/s^3, applies on entry and exit
+
+# 模式选择
+TILT_FULL_CTRL_MODE: "ROLL_MPC"  # "MODE_CHANGE", "mode_change", "LQR_THETA_PHI_LIGHT", "LQR_THETA_INTEGRAL", "SINGLE_INPUT_F_LQR_CREEP", "MPC_THETA_INTEGRAL", "MPC_THETA_INTEGRAL_ESO", "MPC_SINGLE_INPUT", "TILT_S_ADRC", "TSET_MODE", "TILT_S_ADRC_CREEP"
+
+# 定义测试参数
+test_mode_step_time: 1.0      # 阶跃信号施加时间 (秒)
+test_mode_step_amplitude: 1.0 # 阶跃信号幅值
+test_mode_tau: 1.0           # 一阶系统时间常数 (秒)
+
+# ADRC控制器参数
+test_mode_ADRC_B0: -2.3
+test_mode_ADRC_WC: 50.0
+test_mode_ADRC_WO: 20.0
+
+second_order_ADRC_WO : 35.0
+second_order_ADRC_B0 : -50.0
+second_order_ADRC_WC : 10.5
+
+second_order_ADRC_WO_creep : 25.0   #15.0   20.0    25.0     
+second_order_ADRC_B0_creep : -0.5     #-0.5
+second_order_ADRC_B0_creep_f : -0.75   # 前向驱动力 F_xf >= 0 时使用-0.55
+second_order_ADRC_B0_creep_r : -0.65   # 后向驱动力 F_xf < 0 时使用-0.4
+second_order_ADRC_WC_creep : 5.2  #3.4   3.0    5.2
+
+# 新增：用于phi角PI控制的参数
+PHI_PI_KP : 0.0        # PI控制器比例增益-0.05
+PHI_PI_KI : 0.0          # PI控制器积分增益-0.01
+MAX_THETA_CORRECTION : 0.035  # 最大修正角度，2度
+
+# 69a74f1-derived rear-drive MPC selected for the current vehicle trial.
+# Select with TILT_FULL_CTRL_MODE: "MPC_ROLL_DECOUPLED".
+# Reload supported; changes reset this mode's private LPF history.
+# TARGET_THETA is a physical roll target: solve its steering equilibrium.
+# Current u is known; vy/r are explicitly zeroed only in the ROS adapter.
+# Linearize at the reference equilibrium; forward Euler with actual control dt.
+MPC_ROLL_DECOUPLED:
+  N: 15                 # prediction steps, [1,100]; grid = actual control dt
+  M: 4                  # control steps, [1,min(N,50)]
+  Q_THETA: 500000.0      # weight on rad^2, >=0
+  Q_P: 12000.0           # weight on (rad/s)^2, >=0; Q_THETA+Q_P >0
+  R: 5000                # weight on (delta-delta_reference)^2, >0
+  LPF_ALPHA: 0.5        # output low-pass coefficient, (0,1]

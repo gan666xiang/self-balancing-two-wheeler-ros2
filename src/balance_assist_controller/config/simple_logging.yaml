@@ -1,0 +1,27 @@
+# 简化日志配置文件
+# 去掉文件路径、行号等冗余信息
+
+# 全局日志设置
+logger_config:
+  # 简化的控制台格式 - 只显示级别、节点名和消息
+  console_format: "[{severity}] {message}"
+
+  # 更详细的文件格式 - 包含时间戳但不包含文件路径
+  file_format: "[{timestamp}] [{severity}] {message}"
+
+  # 禁用颜色输出以简化显示
+  use_colors: false
+
+  # 日志级别
+  level: INFO
+
+# ROS2环境变量配置
+environment:
+  # 设置简洁的控制台输出格式
+  RCUTILS_CONSOLE_OUTPUT_FORMAT: "[{severity}] [{name}]: {message}"
+
+  # 禁用文件信息
+  RCUTILS_COLORIZED_OUTPUT: "0"
+
+  # 使用标准输出
+  RCUTILS_LOGGING_USE_STDOUT: "1"

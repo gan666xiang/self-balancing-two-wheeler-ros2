@@ -1,0 +1,3 @@
+can_sender_node:
+  ros__parameters:
+    command_timeout_sec: 0.1

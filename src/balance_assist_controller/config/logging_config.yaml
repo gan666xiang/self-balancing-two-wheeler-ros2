@@ -1,0 +1,81 @@
+# ROS2日志配置文件
+# 用于balance_assist_controller包的日志设置
+
+# 全局日志配置
+logger_config:
+  # 默认日志级别 (DEBUG, INFO, WARN, ERROR, FATAL)
+  default_level: INFO
+
+  # 控制台输出设置
+  console:
+    enabled: true
+    level: INFO
+    format: "[{severity}] [{name}] {message} ({file}:{line})"
+    colorized: true
+
+  # 文件输出设置
+  file:
+    enabled: true
+    level: DEBUG
+    format: "[{timestamp}] [{severity}] [{name}] {message} ({file}:{line} in {function})"
+    # 日志文件路径（支持环境变量和时间戳）
+    path: "${HOME}/balanceassist_logs/balance_controller_{timestamp}.log"
+    # 最大文件大小 (MB)
+    max_size: 100
+    # 保留的备份文件数
+    backup_count: 10
+    # 日志轮转
+    rotation: true
+
+# 特定日志记录器配置
+loggers:
+  # 平衡控制器主日志记录器
+  balance_controller:
+    level: DEBUG
+    console: true
+    file: true
+
+  # 控制器性能监控
+  balance_controller.performance:
+    level: INFO
+    console: true
+    file: true
+
+  # ADRC控制器详细日志
+  balance_controller.adrc:
+    level: DEBUG
+    console: false # 只输出到文件，避免终端过于冗长
+    file: true
+
+  # 传感器数据日志
+  balance_controller.sensors:
+    level: INFO
+    console: true
+    file: true
+
+  # 错误和警告日志
+  balance_controller.errors:
+    level: WARN
+    console: true
+    file: true
+
+# 日志过滤规则
+filters:
+  # 限流设置 - 避免相同消息过于频繁
+  throttle:
+    enabled: true
+    # 相同消息的最小间隔时间(秒)
+    min_interval: 1.0
+
+  # 跳过特定消息模式
+  skip_patterns:
+    - "Control Frequency Monitor" # 可选择性跳过频率监控消息
+
+# 性能设置
+performance:
+  # 异步日志（提高性能）
+  async_logging: true
+  # 缓冲区大小
+  buffer_size: 8192
+  # 刷新间隔（秒）
+  flush_interval: 5.0

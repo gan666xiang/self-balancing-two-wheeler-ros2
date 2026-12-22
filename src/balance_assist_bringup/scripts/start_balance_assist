@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Copyright 2026 developer
+# Licensed under the Apache License, Version 2.0
+
+set -u
+
+launch_pid=""
+
+cleanup() {
+  if [[ -n "${launch_pid}" ]] && kill -0 "${launch_pid}" 2>/dev/null; then
+    kill -INT -- "-${launch_pid}" 2>/dev/null || kill -INT "${launch_pid}" 2>/dev/null || true
+    wait "${launch_pid}" 2>/dev/null || true
+  fi
+}
+
+trap cleanup EXIT INT TERM
+
+setsid ros2 launch balance_assist_bringup balance_assist.launch.py "$@" &
+launch_pid=$!
+
+echo "整车节点已启动。按 Ctrl+C 停止。"
+wait "${launch_pid}"

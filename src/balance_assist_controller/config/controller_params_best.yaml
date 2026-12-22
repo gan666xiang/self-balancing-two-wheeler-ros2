@@ -1,0 +1,95 @@
+# 通用参数
+ALPHA_D: 0.8
+MAX_STEER: 0.6981317  # 40度转弧度
+WHEEL_RADIUS: 0.2335
+MAX_TORQUE: 20.0
+
+# 目标值
+TARGET_THETA: 0.0  # 目标侧倾角 (rad)
+TARGET_PHI: 0.0    # 目标航向角 (rad)
+TARGET_SPEED: 2.0  # 目标速度
+
+# 动态速度调整参数
+INITIAL_TARGET_SPEED: 2.0        # 初始目标速度 (m/s)
+FINAL_TARGET_SPEED: 1.0          # 最终目标速度 (m/s)
+SPEED_CHANGE_START_TIME: 999999.0    # 速度变化开始时间 (秒)
+SPEED_CHANGE_DURATION: 10.0       # 速度变化持续时间 (秒)
+
+# PID参数
+SPEED_KP: 120.0 #原为500，速度超调严重
+SPEED_KI: 12.0
+SPEED_KD: 25.0
+
+# 物理参数
+MASS: 131.0
+GRAVITY: 9.81
+
+# 实车数据
+MODEL_I_XX: 5.95352  # 使用整车的转动惯量 单位 kg/m2
+MODEL_H: 0.3467      # 重心高度 单位 m
+MODEL_L_F: 0.6985    # 质心到前轮的距离 单位 m
+MODEL_L_R: 0.66403
+MODEL_C_ALPHA_F: -3151.0  # 前轮侧偏刚度 单位 N/rad
+
+# LQR for Theta Integral Control (以数组形式存储4x4矩阵，按行展开)
+LQR_Q_THETA_INTEGRAL: [20000.0, 0.0, 0.0, 0.0, 0.0, 1500.0, 0.0, 0.0, 0.0, 0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 1200.0]  # Q矩阵，对应[θ, p, u, z] (z=∫θdt)
+LQR_R_THETA_INTEGRAL: [0.3, 0.0, 0.0, 15.0]  # R矩阵，对应[F_xf, δ] (直接控制)
+
+# LQR for Theta-Phi Light Control (以数组形式存储4x4矩阵，按行展开)
+# 状态: [θ, p, φ, r]，输入: [δ]
+LQR_Q_THETA_PHI_LIGHT: [20000.0, 0.0, 0.0, 0.0,
+                        0.0, 1500.0, 0.0, 0.0,
+                        0.0, 0.0, 2000.0, 0.0,
+                        0.0, 0.0, 0.0, 200.0]
+LQR_R_THETA_PHI_LIGHT: [15.0]
+
+# MPC Parameters for Theta Integral Control
+MPC_PREDICTION_HORIZON: 15       # 预测时域 N
+MPC_CONTROL_HORIZON: 4           # 控制时域 M
+# MPC_Q_THETA_INTEGRAL: 
+MPC_Q_THETA_INTEGRAL: [8000.0, 0.0, 0.0, 0.0, 0.0, 80000.0, 0.0, 0.0, 0.0, 0.0, 8000.0, 0.0, 0.0, 0.0, 0.0, 40.0]  # 状态权重矩阵
+MPC_R_THETA_INTEGRAL: [300.0, 0.0, 0.0, 0.3]  # 控制权重矩阵
+MPC_RD_THETA_INTEGRAL: [60000.0, 0.0, 0.0, 0.2]  # 控制增量权重矩阵
+
+DELTA_LPF_ALPHA: 0.5  # delta滤波系数，0.05 ~ 0.15 推荐
+
+# 约束参数
+MPC_MAX_F_XF: 214.0           # 最大前轮驱动力 (N)
+MPC_MIN_F_XF: -214.0          # 最小前轮驱动力 (N)
+MPC_MAX_DELTA_F_XF: 50.0      # 最大前轮驱动力变化率 (N/step)
+MPC_MAX_DELTA_STEER: 0.2      # 最大转向角变化率 (rad/step)
+
+# LQR for Single Input F-LQR Creep Control
+SINGLE_INPUT_F_LQR_Q: [200000.0, 0.0, 0.0, 0.0, 0.0, 100000.0, 0.0, 0.0, 0.0, 0.0, 300000.0, 0.0, 0.0, 0.0, 0.0, 0.1]  # Q矩阵，对应[θ, p, u, z]
+target_theta_now_data: 0.0  # -2.85 v4 and -1.75 v5;
+
+# R矩阵参数
+SINGLE_INPUT_F_LQR_R: 5.0        # R矩阵，对应[F_xf] (单输入)
+
+# 其他参数
+SINGLE_INPUT_F_LQR_DELTA_BIAS: 0.663225  # 基线转向角偏置 (rad)
+SINGLE_INPUT_F_LQR_SLOW_STEER_KS: 0.0   # 慢舵角环增益 ks
+SINGLE_INPUT_F_LQR_SLOW_STEER_KSP: 0.0  # 慢舵角环微分增益 ksp
+SINGLE_INPUT_F_LQR_TARGET_SPEED: 0.0    # 目标速度 (m/s)
+SINGLE_INPUT_F_LQR_DRAG_COEFF: 5.0       # 阻力系数 cd
+
+# MPC Parameters for single input Control
+MPC_PREDICTION_HORIZON_input: 30       # 预测时域 N
+MPC_CONTROL_HORIZON_input: 5           # 控制时域 M
+MPC_Q_SINGLE_INPUT: [900000.0, 0.0, 0.0, 0.0, 0.0, 1800000.0, 0.0, 0.0, 0.0, 0.0, 1600000.0, 0.0, 0.0, 0.0, 0.0, 0.1]  # 状态权重矩阵
+target_theta_now_data : 0.0
+TILT_S_ADRC_B0 : -1.13 #估计增益  外环调B0，目标：无震荡、无超调 -0.55
+TILT_S_ADRC_WC : 5.0 #控制带宽
+TILT_S_ADRC_WO : 10.0  #观测器带宽
+SINGLE_INPUT_F_MPC_R: 1.0        # R矩阵，对应[F_xf] (单输入)
+
+# 控制增量权重矩阵
+SINGLE_INPUT_F_MPC_Rd: 0.1
+
+# 积分死区参数
+THETA_INTEGRAL_DEADZONE: 0.01  # theta积分死区，单位：度（在±3度内不累积积分）
+
+# 模式选择
+TILT_FULL_CTRL_MODE: "LQR_THETA_PHI_LIGHT"  # "LQR_THETA_PHI_LIGHT", "LQR_THETA_INTEGRAL", "SINGLE_INPUT_F_LQR_CREEP", "MPC_THETA_INTEGRAL", "MPC_SINGLE_INPUT", "TILT_S_ADRC"
+
+
